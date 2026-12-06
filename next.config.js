@@ -27,30 +27,12 @@ const nextConfig = {
           source: "/docs/:path*",
           destination: "https://docs.lamento.in/:path*",
         },
-      ],
-      fallback: [
-        {
-          source: "/blogs/:path*",
-          destination: "https://akilesh.lamento.in/:path*",
-        },
-        {
-          source: "/_next/static/:path*",
-          destination: "https://akilesh.lamento.in/_next/static/:path*"
-        },
+        // Blog is served by Lamento, mounted at /blogs via its /_mount marker.
+        { source: "/blogs", destination: "https://akilesh.lamento.in/_mount/blogs/" },
+        { source: "/blogs/", destination: "https://akilesh.lamento.in/_mount/blogs/" },
+        { source: "/blogs/:path*", destination: "https://akilesh.lamento.in/_mount/blogs/:path*" },
       ],
     };
-  },
-  async headers() {
-    return [
-      {
-        source: "/blogs/:path*",
-        headers: [{ key: "x-forwarded-host", value: "akilesh.lamento.in" }],
-      },
-      {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
-      },
-    ];
   },
     // rewrites: async () => [
   //   {
