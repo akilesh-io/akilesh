@@ -44,9 +44,6 @@ importers:
       gsap:
         specifier: ^3.12.5
         version: 3.14.2
-      maath:
-        specifier: ^0.10.0
-        version: 0.10.8(@types/three@0.183.0)(three@0.167.1)
       motion:
         specifier: ^12.23.26
         version: 12.34.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)

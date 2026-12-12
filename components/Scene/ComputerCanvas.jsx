@@ -6,19 +6,12 @@ import {
   Text,
   Environment,
 } from "@react-three/drei";
-import { easing } from "maath";
 import { useTheme } from "next-themes";
 import { useSpring, animated, Globals } from "@react-spring/three";
 
 Globals.assign({
   frameLoop: "always",
 });
-
-function Rig() {
-  useFrame((state, delta) => {
-    easing.damp3(state.camera.position, [0, 0, 20], 0.2, delta);
-  });
-}
 
 const Model = () => {
   const boxRef = useRef();
@@ -45,6 +38,7 @@ const ComputerCanvas = () => {
     <Canvas
       eventPrefix="client"
       shadows
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 20], fov: 50 }}
       className="w-full h-full"
     >
@@ -61,7 +55,6 @@ const ComputerCanvas = () => {
           onUpdate={(self) => self.lookAt(0, 0, 0)}
         />
       </Environment>
-      <Rig />
     </Canvas>
   );
 }
