@@ -7,7 +7,6 @@ import {
 } from "../ui/animated-modal";
 
 import { toast } from 'sonner';
-import emailjs from '@emailjs/browser';
 import Link from "next/link";
 
 export function Form() {
@@ -74,6 +73,7 @@ export function Form() {
 
     const sendEmail = async (formElement: HTMLFormElement) => {
         try {
+            const { default: emailjs } = await import('@emailjs/browser');
             await emailjs.sendForm('service_a3gos4i', 'template_7wlewzm', formElement, {
                 publicKey: 'ezWzrBdfQ3YVZ9ied',
             });
