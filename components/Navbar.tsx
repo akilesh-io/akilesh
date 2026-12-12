@@ -83,6 +83,7 @@ export const Navbar = () => {
               >
                 <Image
                   src={sun}
+                  loading="eager"
                   alt=""
                   aria-hidden="true"
                   width={37}
@@ -90,6 +91,7 @@ export const Navbar = () => {
                 />
                 <Image
                   src={moon}
+                  loading="eager"
                   alt=""
                   aria-hidden="true"
                   width={28}
