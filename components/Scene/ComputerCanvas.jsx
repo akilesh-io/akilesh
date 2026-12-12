@@ -23,7 +23,7 @@ const Model = () => {
 
   return (
     <mesh receiveShadow castShadow rotation-x={Math.PI * 0.1} ref={boxRef}>
-      <torusGeometry args={[4, 1.2, 128, 64]} />
+      <torusGeometry args={[4, 1.2, 32, 128]} />
       <meshStandardMaterial
         color={theme === "dark" ? "#27272a" : "#e0e0e0"}
       />{" "}
