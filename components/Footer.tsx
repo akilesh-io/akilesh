@@ -11,11 +11,12 @@ export const Footer = () => {
   const [currentEmojiIndex, setCurrentEmojiIndex] = useState(0);
 
   useEffect(() => {
+    if (!workPath) return;
     const intervalId = setInterval(() => {
       setCurrentEmojiIndex((prevIndex) => (prevIndex + 1) % EMOJIS.length);
     }, 1500);
     return () => clearInterval(intervalId);
-  }, []);
+  }, [workPath]);
 
 
 
