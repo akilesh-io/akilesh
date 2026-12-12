@@ -41,16 +41,28 @@ export function ProjectModal({ item, onClose }: Props) {
         className="relative grid w-full max-w-5xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[85vh] gap-3 p-3 rounded-[1.75rem] bg-white dark:bg-black border-2 border-mild/10 dark:border-white/10 shadow-2xl grid-rows-[auto_minmax(0,1fr)_auto] [grid-template-areas:'hero''text''actions'] md:grid-cols-[1.15fr_1fr] md:grid-rows-[auto_minmax(0,1fr)] md:[grid-template-areas:'hero_text''actions_text']"
       >
         <div ref={heroRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl origin-top-left [grid-area:hero]">
-          <Image
-            key={active}
-            fill
-            priority={isCover}
-            sizes={HERO_SIZES}
-            src={active}
-            alt={item.title}
-            unoptimized={active.endsWith(".gif")}
-            className={`${picked ? "animate-fade-in " : ""}${isCover ? "object-cover" : "object-contain bg-mild/5 dark:bg-white/5"}`}
-          />
+          <div key={active} className={`absolute inset-0 ${picked ? "animate-fade-in" : ""}`}>
+            {!isCover && (
+              <Image
+                fill
+                aria-hidden
+                alt=""
+                sizes="128px"
+                src={active}
+                unoptimized={active.endsWith(".gif")}
+                className="object-cover scale-125 blur-2xl saturate-150 opacity-80"
+              />
+            )}
+            <Image
+              fill
+              priority={isCover}
+              sizes={HERO_SIZES}
+              src={active}
+              alt={item.title}
+              unoptimized={active.endsWith(".gif")}
+              className={isCover ? "object-cover" : "object-contain"}
+            />
+          </div>
         </div>
 
         <div className="[grid-area:text] overflow-y-auto overscroll-contain px-2 md:pl-4 md:pr-5 md:py-5">
