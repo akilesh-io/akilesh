@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import SubstackWidget from "@/components/SubstackWidget";
+// import SubstackWidget from "@/components/SubstackWidget";
 import SlidingText from "@/components/SlidingText";
 import React, { useState, useEffect } from 'react';
 
