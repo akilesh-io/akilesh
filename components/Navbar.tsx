@@ -39,7 +39,7 @@ export const Navbar = () => {
               <div className={styles.el}>
                 <Link
                   target="_blank"
-                  href="https://blog.akilesh.in/"
+                  href="https://akilesh.in/blogs"
                   className="dark:white black font-semibold text-lg"
                 >
                   Blog
