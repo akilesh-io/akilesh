@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NextSeo } from "next-seo";
+import { PageSeo } from "@/components/Meta";
 import Layout from "layout/Layout";
 import { useEffect, useState } from 'react';
 import Marquee from "@/components/Marquee";
@@ -64,7 +64,7 @@ export default function FAQ() {
 
     return (
         <Layout>
-            <NextSeo
+            <PageSeo
                 title="Pricing & FAQ"
                 description="Transparent pricing for web development, e-commerce, mobile apps and ongoing support."
             />
