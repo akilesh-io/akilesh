@@ -40,11 +40,11 @@ export const projects = [
     title: "Kolam",
     tech: ["Game"],
     link: "/work?project=kolam",
-    image: "/work/kolam/thumbnail.png",
+    image: "/work/kolam/thumbnail.webp",
     project: {
       description: "Anu, living her best life in Hyderabad, came to her hometown for a Festival holiday and stumbles upon her mom's kolam book, where she used to admire her mom's kolam and wanted to learn and try to draw the same way her mom drew, but the busy adult life made her forget the things she used to enjoy and admire as a kid. We will  be playing as Anu till she find her inner child.",
       // desciption : "geometrical line's connects past and present"
-      images: ["/work/kolam/kolam.gif", "/work/kolam/her.jpg", "/work/kolam/poster-lite.png"],
+      images: ["/work/kolam/kolam.gif", "/work/kolam/her.webp", "/work/kolam/poster-lite.webp"],
       resource: { label: "Join the Wishlist", href: "https://akileshio.substack.com/subscribe?utm_source=akilesh.in" },
     },
   },
@@ -54,7 +54,7 @@ export const projects = [
       ["Designer"],
     link: "https://www.figma.com/community/file/1693921709392339178",
     image:
-      "/work/zifo/thumbnail.png",
+      "/work/zifo/thumbnail.webp",
   },
   // {
   //   title: "RBM",
@@ -70,7 +70,7 @@ export const projects = [
       ["Web Application"],
     link: "https://dropshare.akilesh.in/",
     image:
-      "/work/dropshare/thumbnail.png"
+      "/work/dropshare/thumbnail.webp"
   },
   {
     title: "ACT",

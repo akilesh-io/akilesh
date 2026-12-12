@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { animate, usePresence } from "motion/react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type ProjectDetails = {
   description: string;
@@ -20,6 +20,10 @@ const morphTiming = { duration: 0.5, ease: [0.32, 0.72, 0, 1] } as const;
 
 export function ProjectModal({ item, onClose }: Props) {
   const { description, images = [], resource } = item.project ?? {};
+  // null until a gallery tile is clicked, so the open morph isn't fighting a fade-in.
+  const [picked, setPicked] = useState<string | null>(null);
+  const active = picked ?? item.image;
+  const isCover = active === item.image;
   useScrollLock(); // before useCardMorph, which measures the unlocked layout otherwise
   useEscape(onClose);
   const { backdropRef, panelRef, heroRef } = useCardMorph(`a[href="${item.link}"] img`);
@@ -37,7 +41,16 @@ export function ProjectModal({ item, onClose }: Props) {
         className="relative grid w-full max-w-5xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[85vh] gap-3 p-3 rounded-[1.75rem] bg-white dark:bg-black border-2 border-mild/10 dark:border-white/10 shadow-2xl grid-rows-[auto_minmax(0,1fr)_auto] [grid-template-areas:'hero''text''actions'] md:grid-cols-[1.15fr_1fr] md:grid-rows-[auto_minmax(0,1fr)] md:[grid-template-areas:'hero_text''actions_text']"
       >
         <div ref={heroRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl origin-top-left [grid-area:hero]">
-          <Image fill priority sizes={HERO_SIZES} src={item.image} alt={item.title} className="object-cover" />
+          <Image
+            key={active}
+            fill
+            priority={isCover}
+            sizes={HERO_SIZES}
+            src={active}
+            alt={item.title}
+            unoptimized={active.endsWith(".gif")}
+            className={`${picked ? "animate-fade-in " : ""}${isCover ? "object-cover" : "object-contain bg-mild/5 dark:bg-white/5"}`}
+          />
         </div>
 
         <div className="[grid-area:text] overflow-y-auto overscroll-contain px-2 md:pl-4 md:pr-5 md:py-5">
@@ -45,7 +58,7 @@ export function ProjectModal({ item, onClose }: Props) {
             {item.title}
           </h2>
           <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">{description}</p>
-          {images.length > 0 && <Gallery images={images} />}
+          {images.length > 0 && <Gallery images={[item.image, ...images]} active={active} onSelect={setPicked} />}
         </div>
 
         <div className="[grid-area:actions] self-end flex flex-wrap items-center justify-between gap-3 p-2 md:p-3">
@@ -59,16 +72,25 @@ export function ProjectModal({ item, onClose }: Props) {
   );
 }
 
-function Gallery({ images }: { images: string[] }) {
+function Gallery({ images, active, onSelect }: { images: string[]; active: string; onSelect: (src: string) => void }) {
   return (
     <div className="mt-8">
       <p className="font-mono text-xs uppercase tracking-widest text-sky-800 dark:text-blue-400">Gallery</p>
       <div className="mt-3 grid grid-cols-2 gap-3">
-        {images.map((src) => (
-          <div key={src} className="relative aspect-square overflow-hidden rounded-2xl bg-mild/5 dark:bg-white/5">
+        {images.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => onSelect(src)}
+            aria-label={`Show image ${i + 1} of ${images.length}`}
+            aria-pressed={src === active}
+            className={`relative aspect-square overflow-hidden rounded-2xl bg-mild/5 dark:bg-white/5 ring-offset-2 ring-offset-white dark:ring-offset-black transition ${
+              src === active ? "ring-2 ring-mild dark:ring-white" : "opacity-70 hover:opacity-100"
+            }`}
+          >
             {/* The image optimizer would drop GIF animation. */}
             <Image fill sizes="240px" src={src} alt="" unoptimized={src.endsWith(".gif")} className="object-cover" />
-          </div>
+          </button>
         ))}
       </div>
     </div>
