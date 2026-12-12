@@ -6,15 +6,15 @@ export default function Index({ children }) {
     const magnetic = useRef(null);
 
     useEffect(() => {
-        if (!magnetic.current) return;
+        const magEl = magnetic.current;
+        if (!magEl) return;
 
-        const xTo = gsap.quickTo(magnetic.current, "x", { duration: 1, ease: "elastic.out(1, 0.3)" });
-        const yTo = gsap.quickTo(magnetic.current, "y", { duration: 1, ease: "elastic.out(1, 0.3)" });
+        const xTo = gsap.quickTo(magEl, "x", { duration: 1, ease: "elastic.out(1, 0.3)" });
+        const yTo = gsap.quickTo(magEl, "y", { duration: 1, ease: "elastic.out(1, 0.3)" });
 
         const handleMouseMove = (e) => {
-            if (!magnetic.current) return;
             const { clientX, clientY } = e;
-            const { height, width, left, top } = magnetic.current.getBoundingClientRect();
+            const { height, width, left, top } = magEl.getBoundingClientRect();
             const x = clientX - (left + width / 2);
             const y = clientY - (top + height / 2);
             xTo(x * 0.35);
@@ -26,15 +26,14 @@ export default function Index({ children }) {
             yTo(0);
         };
 
-        magnetic.current.addEventListener("mousemove", handleMouseMove);
-        magnetic.current.addEventListener("mouseleave", handleMouseLeave);
+        magEl.addEventListener("mousemove", handleMouseMove);
+        magEl.addEventListener("mouseleave", handleMouseLeave);
 
         return () => {
-            if (!magnetic.current) return;
-            magnetic.current.removeEventListener("mousemove", handleMouseMove);
-            magnetic.current.removeEventListener("mouseleave", handleMouseLeave);
+            magEl.removeEventListener("mousemove", handleMouseMove);
+            magEl.removeEventListener("mouseleave", handleMouseLeave);
         };
-    }, [children]);
+    }, []);
 
     return (
         <span ref={magnetic} style={{ display: 'inline-flex' }}>
