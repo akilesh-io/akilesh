@@ -18,6 +18,16 @@ const nextConfig = {
         destination: '/work',
         permanent: true,
       },
+      {
+        source: '/blog',
+        destination: '/blogs',
+        permanent: true,
+      },
+      {
+        source: '/blog/:path*',
+        destination: '/blogs/:path*',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
